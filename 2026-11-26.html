@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math Honors — Oct 29, 2026</title>
+<style>
+  :root{
+    --paper:#fdfbf7; --card:#ffffff; --ink:#1b1a17; --muted:#6b675f;
+    --line:#e5e0d6; --accent:#3b4c9e; --accent-soft:#eef1fb;
+    --ok:#1a7a4c; --ok-soft:#e8f5ee; --no:#b3261e; --no-soft:#fdecea;
+    --warn:#8a5a00; --warn-soft:#fdf3e0;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --serif:"Iowan Old Style",Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+       font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+  .wrap{max-width:780px;margin:0 auto;padding:28px 20px 120px}
+
+  /* ---------- header ---------- */
+  header{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:8px}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  h1{font-family:var(--serif);font-size:30px;line-height:1.2;margin:8px 0 6px;font-weight:600}
+  .topicline{font-size:15px;color:var(--accent);font-weight:600}
+  .meta{font-size:13px;color:var(--muted);margin-top:8px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+  .badge{font-size:12px;padding:4px 10px;border-radius:999px;background:#f1eee6;color:var(--muted);
+         border:1px solid var(--line);font-weight:600}
+  .badge.live{background:var(--ok-soft);color:var(--ok);border-color:#bfe3cf}
+  .badge.local{background:var(--warn-soft);color:var(--warn);border-color:#ebd9b0}
+
+  /* ---------- progress ---------- */
+  .progwrap{position:sticky;top:0;background:var(--paper);padding:14px 0 12px;z-index:20;
+            border-bottom:1px solid var(--line);margin-bottom:26px}
+  .progrow{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:7px}
+  .progrow strong{color:var(--ink)}
+  .track{height:7px;background:#ece7dc;border-radius:999px;overflow:hidden}
+  .fill{height:100%;width:0%;background:var(--accent);border-radius:999px;transition:width .3s ease}
+
+  /* ---------- sets & questions ---------- */
+  .setheader{margin:38px 0 18px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+  .setheader:first-of-type{margin-top:8px}
+  .setheader h2{font-family:var(--serif);font-size:21px;margin:0;font-weight:600}
+  .setheader .std{font-size:12px;color:var(--muted);margin-top:3px;letter-spacing:.02em}
+
+  .q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 20px 18px;
+     margin-bottom:18px;position:relative;scroll-margin-top:96px}
+  .q.flagged{border-color:#d9d2c4}
+  .qhead{display:flex;gap:12px;align-items:baseline;margin-bottom:10px}
+  .qnum{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--accent);min-width:26px}
+  .prompt{font-family:var(--serif);font-size:17.5px;line-height:1.5}
+  .prompt em{font-style:italic}
+  table.data{border-collapse:collapse;margin:14px 0 4px;font-family:var(--sans);font-size:14px}
+  table.data th,table.data td{border:1px solid var(--line);padding:7px 14px;text-align:center}
+  table.data th{background:#f6f3ec;font-weight:600;text-align:left}
+
+  .parts{margin-top:14px;display:flex;flex-direction:column;gap:11px}
+  .part{display:flex;flex-direction:column;align-items:stretch;gap:7px}
+  .plabel{font-size:15.5px;line-height:1.5;color:#2e2b26;padding-top:0}
+  .plabel .pk{font-weight:700;color:var(--ink)}
+  input.ans,select.ans{font-family:var(--sans);font-size:15px;padding:9px 11px;border:1.5px solid var(--line);
+       border-radius:8px;background:#fff;color:var(--ink);width:100%;max-width:300px}
+  input.ans:focus,select.ans:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  input.ans[disabled],select.ans[disabled]{background:#f7f5f0;color:#55524c}
+  .radios{display:flex;gap:16px;padding-top:6px;flex-wrap:wrap}
+  .radios label{font-size:15px;display:flex;gap:6px;align-items:center;cursor:pointer}
+  .longans{width:100%;max-width:none}
+  textarea.ans{font-family:var(--sans);font-size:15px;padding:9px 11px;border:1.5px solid var(--line);
+       border-radius:8px;width:100%;min-height:72px;resize:vertical;line-height:1.5;color:var(--ink);background:#fff}
+  textarea.ans:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  textarea.ans[disabled]{background:#f7f5f0;color:#55524c}
+  .explain-note{font-size:12.5px;color:var(--muted);font-style:italic;margin-top:-2px}
+
+  .hintbtn{background:none;border:none;color:var(--accent);font-size:13px;font-weight:600;cursor:pointer;
+           padding:4px 0;margin-top:9px;font-family:var(--sans);text-decoration:underline}
+  .hint{display:none;margin-top:9px;font-size:14px;background:var(--accent-soft);border-left:3px solid var(--accent);
+        padding:10px 13px;border-radius:0 7px 7px 0;color:#2c3870}
+  .hint.show{display:block}
+  .skiprow{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  .skipbtn{background:none;border:none;color:var(--muted);font-size:13px;font-weight:600;
+           cursor:pointer;padding:4px 0;font-family:var(--sans);text-decoration:underline}
+  .q.skipped{background:#f7f5f0;border-style:dashed}
+  .q.skipped .parts{opacity:.45}
+  .verdict.skip{background:#f1eee6;color:#55524c}
+  .skipnote{font-size:13.5px;color:var(--muted);margin:0 0 12px;font-style:italic}
+
+  /* ---------- results ---------- */
+  .result{display:none;margin-top:17px;border-top:1px dashed var(--line);padding-top:15px}
+  .result.show{display:block}
+  .verdict{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;
+           padding:4px 11px;border-radius:999px;margin-bottom:12px}
+  .verdict.ok{background:var(--ok-soft);color:var(--ok)}
+  .verdict.no{background:var(--no-soft);color:var(--no)}
+  .verdict.self{background:var(--accent-soft);color:var(--accent)}
+  .cmp{font-size:14px;margin-bottom:13px;background:#faf8f3;border-radius:8px;padding:11px 13px}
+  .cmp div{margin:3px 0}
+  .cmp .lab{color:var(--muted);display:inline-block;min-width:118px;font-size:13px}
+  .cmp .mine.wrong{color:var(--no);font-weight:600}
+  .cmp .mine.right{color:var(--ok);font-weight:600}
+  .cmp .theirs{font-weight:700}
+  .cmp .tick{color:var(--ok);font-weight:700;margin-left:4px}
+  .cmp .cross{color:var(--no);font-weight:700;margin:0 6px 0 4px}
+  .exp{font-size:15px;line-height:1.62}
+  .exp h4{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+          margin:0 0 7px;font-weight:700}
+  .exp p{margin:0 0 10px}
+  .exp .step{margin:0 0 9px}
+  .exp .calc{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;
+             background:#f4f1ea;padding:2px 6px;border-radius:4px;white-space:nowrap}
+  .exp .strategy{background:var(--accent-soft);border-radius:8px;padding:11px 13px;margin:12px 0 0;
+                 font-size:14.5px;color:#2c3870}
+  .exp .strategy b{color:var(--accent)}
+  .exp .mistake{background:var(--warn-soft);border-radius:8px;padding:11px 13px;margin:10px 0 0;
+                font-size:14.5px;color:#6d4800}
+  .exp .mistake b{color:var(--warn)}
+  .selfmark{margin-top:14px;background:#faf8f3;border:1px solid var(--line);border-radius:8px;padding:12px 13px}
+  .selfmark p{margin:0 0 9px;font-size:14px;font-weight:600}
+  .selfmark .btns{display:flex;gap:9px;flex-wrap:wrap}
+  .smbtn{font-family:var(--sans);font-size:13.5px;font-weight:600;padding:7px 14px;border-radius:7px;
+         border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+  .smbtn[aria-pressed="true"].yes{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+  .smbtn[aria-pressed="true"].no{background:var(--no-soft);border-color:var(--no);color:var(--no)}
+
+  /* ---------- submit bar ---------- */
+  .submitbar{position:fixed;left:0;right:0;bottom:0;background:rgba(253,251,247,.96);
+             backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:13px 20px;z-index:30}
+  .submitinner{max-width:780px;margin:0 auto;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .submitnote{font-size:13px;color:var(--muted)}
+  .btn{font-family:var(--sans);font-size:15px;font-weight:600;padding:11px 22px;border-radius:9px;
+       border:none;background:var(--accent);color:#fff;cursor:pointer}
+  .btn:disabled{background:#b9b5ac;cursor:not-allowed}
+  .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+
+  /* ---------- score card ---------- */
+  .scorecard{display:none;background:var(--card);border:2px solid var(--ink);border-radius:14px;
+             padding:24px;margin:8px 0 30px}
+  .scorecard.show{display:block}
+  .scoretop{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+  .ring{width:96px;height:96px;flex-shrink:0;position:relative}
+  .ring svg{transform:rotate(-90deg)}
+  .ringtext{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ringtext b{font-family:var(--serif);font-size:25px;line-height:1}
+  .ringtext span{font-size:11px;color:var(--muted);letter-spacing:.05em}
+  .scoremsg h3{font-family:var(--serif);font-size:21px;margin:0 0 5px;font-weight:600}
+  .scoremsg p{margin:0;font-size:14.5px;color:#46433c;max-width:420px}
+  .breakdown{margin-top:20px;border-top:1px solid var(--line);padding-top:16px;
+             display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px}
+  .bd{font-size:13.5px}
+  .bd .t{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+  .bd .v{font-family:var(--serif);font-size:17px;font-weight:600;margin-top:2px}
+  .review{margin-top:16px;font-size:14px;color:#46433c}
+  .review b{color:var(--ink)}
+
+  /* ---------- send results back ---------- */
+  .sendback{margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+  .sendback h4{font-family:var(--serif);font-size:17px;margin:0 0 5px;font-weight:600}
+  .sendback p{margin:0 0 13px;font-size:14.5px;color:#46433c}
+  .sendback .btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .sendback .big{font-size:15px;font-weight:600;padding:11px 20px;border-radius:9px;border:none;
+                 background:var(--ok);color:#fff;cursor:pointer;font-family:var(--sans)}
+  .sendback .alt{font-size:14px;font-weight:600;padding:10px 16px;border-radius:9px;
+                 border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-family:var(--sans)}
+  .sendback .done{margin-top:11px;font-size:13.5px;color:var(--ok);font-weight:600;display:none}
+  .sendback .done.show{display:block}
+  .sendback textarea{margin-top:12px;width:100%;min-height:120px;font-family:ui-monospace,Menlo,Consolas,monospace;
+                     font-size:12.5px;border:1.5px solid var(--line);border-radius:8px;padding:10px;
+                     display:none;background:#faf8f3;color:var(--ink)}
+  .sendback textarea.show{display:block}
+
+  @media (max-width:560px){
+    .wrap{padding:20px 14px 130px}
+    h1{font-size:25px}
+    input.ans,select.ans{max-width:none;width:100%}
+    .qhead{gap:8px}
+    .prompt{font-size:16.5px}
+  }
+  @media print{
+    .submitbar,.hintbtn,.progwrap,.badges{display:none!important}
+    body{background:#fff}
+    .q{break-inside:avoid;border-color:#ccc}
+    .wrap{padding-bottom:20px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">NJ Middle School Math Honors · Daily Set</div>
+    <h1 id="hDate"></h1>
+    <div class="topicline" id="hTopic"></div>
+    <div class="meta" id="hMeta"></div>
+    <div class="badges">
+      <span class="badge" id="syncBadge">Your answers save as you type</span>
+      <span class="badge" id="timerBadge">Time: 0:00</span>
+    </div>
+  </header>
+
+  <div class="progwrap">
+    <div class="progrow">
+      <span><strong id="answeredCount">0</strong> of <strong id="totalCount">0</strong> blanks filled</span>
+      <span id="progHint">Answer everything, then check your work</span>
+    </div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+  </div>
+
+  <div class="scorecard" id="scorecard">
+    <div class="scoretop">
+      <div class="ring">
+        <svg width="96" height="96" viewBox="0 0 96 96">
+          <circle cx="48" cy="48" r="41" fill="none" stroke="#ece7dc" stroke-width="10"></circle>
+          <circle id="ringArc" cx="48" cy="48" r="41" fill="none" stroke="#3b4c9e" stroke-width="10"
+                  stroke-linecap="round" stroke-dasharray="257.6" stroke-dashoffset="257.6"></circle>
+        </svg>
+        <div class="ringtext"><b id="ringPct">0%</b><span id="ringRaw">0/0</span></div>
+      </div>
+      <div class="scoremsg">
+        <h3 id="scoreTitle">Work checked</h3>
+        <p id="scoreMsg"></p>
+      </div>
+    </div>
+    <div class="breakdown" id="breakdown"></div>
+    <div class="review" id="reviewList"></div>
+    <div class="sendback" id="sendback">
+      <h4>Last step — send your results</h4>
+      <p>Tap the button and your email app opens with everything filled in. Just press send.</p>
+      <div class="btns">
+        <button class="big" id="emailResultsBtn" type="button">Email my results</button>
+        <button class="alt" id="copyResultsBtn" type="button">Copy instead</button>
+      </div>
+      <div class="done" id="sendDone"></div>
+      <textarea id="resultsText" readonly></textarea>
+    </div>
+  </div>
+
+  <main id="questions"></main>
+
+</div>
+
+<div class="submitbar">
+  <div class="submitinner">
+    <span class="submitnote" id="barNote">Explanations unlock after you check your work.</span>
+    <div style="display:flex;gap:9px">
+      <button class="btn ghost" id="printBtn" type="button">Print</button>
+      <button class="btn" id="submitBtn" type="button">Check my work</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* ===== BEGIN DAILY DATA — replace everything down to END DAILY DATA =====
+   Each run swaps only this block. Nothing below it changes.
+   EVERY `label` MUST BE A COMPLETE QUESTION SENTENCE ENDING IN "?", not a
+   field name. She is 11 and reads the label as the question.
+     BAD  -> label:"What is the car's unit rate, in miles per gallon?"
+     GOOD -> label:"What is the car's unit rate, in miles per gallon?"
+   The `prompt` sets up the situation in full; each part then asks one clear
+   question about it that makes sense on its own.
+
+   part types:
+     num    -> {type:"num", correct:<number>, tol:<optional>, show:"display answer"}
+     text   -> {type:"text", accept:["normalized","variants"], re:"optional regex", show:"..."}
+     choice -> {type:"choice", options:["A","B"], correct:"B", show:"B"}
+     self   -> {type:"self", placeholder:"...", show:"model answer HTML"}  (student self-marks)
+   =========================================================================== */
+const DATE_KEY   = "2026-11-26";
+const DATE_LABEL = "Thursday, November 26, 2026";
+const TOPIC_DAY  = 8;
+const TOPIC_NAME = "Angles, Scale Drawings &amp; Circles";
+const STANDARDS  = "NJSLS 7.G.1&ndash;5 (and 7.G.6 revisited) &middot; use &pi; &asymp; 3.14 throughout";
+const SET_NAMES  = {A:"Angle Relationships", B:"Circles", C:"Scale Drawings &amp; Solids", D:"Challenge"};
+
+const QUESTIONS = [
+{
+  n:1, set:"A", setTitle:"Angle Relationships", std:"NJSLS 7.G.5",
+  prompt:"Two angles are <b>complementary</b> when they add to 90&deg;, and <b>supplementary</b> when they add to 180&deg;. Nothing here needs a calculator.",
+  hint:"Complementary &rarr; subtract from 90. Supplementary &rarr; subtract from 180.",
+  parts:[
+    {key:"a", label:"Two angles are complementary and one of them is 37&deg;. What is the other angle, in degrees?", type:"num", correct:53, show:"53&deg;"},
+    {key:"b", label:"Two angles are supplementary and one of them is 112&deg;. What is the other angle, in degrees?", type:"num", correct:68, show:"68&deg;"},
+    {key:"c", label:"What is the supplement of a 90&deg; angle, in degrees?", type:"num", correct:90, show:"90&deg;"}
+  ],
+  exp:`<p class="step"><b>(a)</b> Complementary angles total 90&deg;, so the partner is <span class="calc">90 &minus; 37 = 53</span>&deg;.</p>
+       <p class="step"><b>(b)</b> Supplementary angles total 180&deg;, so <span class="calc">180 &minus; 112 = 68</span>&deg;.</p>
+       <p class="step"><b>(c)</b> <span class="calc">180 &minus; 90 = 90</span>&deg;. A right angle is its own supplement &mdash; the only angle that is.</p>
+       <div class="strategy"><b>Strategy:</b> the two words are easy to mix up. <b>C</b> comes before <b>S</b> in the alphabet, and 90 comes before 180 &mdash; <b>C</b>omplementary is the smaller pair.</div>
+       <div class="mistake"><b>Common mistake:</b> assuming the two angles have to be touching. They don't. Complementary and supplementary describe only what the measures <em>add up to</em>; the angles can be anywhere.</div>`
+},
+{
+  n:2, set:"A", setTitle:"Angle Relationships", std:"NJSLS 7.G.5",
+  prompt:"Two straight lines cross at a point, making four angles. One of those four angles measures 48&deg;.",
+  hint:"Angles directly opposite each other across the crossing point are equal. Angles side by side on a straight line add to 180&deg;.",
+  parts:[
+    {key:"a", label:"What is the measure of the angle directly opposite the 48&deg; angle, in degrees?", type:"num", correct:48, show:"48&deg; (vertical angles are equal)"},
+    {key:"b", label:"What is the measure of an angle next to the 48&deg; one, sharing a side along the same straight line, in degrees?", type:"num", correct:132, show:"132&deg;"},
+    {key:"c", label:"What do all four angles around the crossing point add up to, in degrees?", type:"num", correct:360, show:"360&deg;"}
+  ],
+  exp:`<p class="step"><b>(a)</b> The angle straight across the crossing is the <b>vertical angle</b>, and vertical angles are always equal: <span class="calc">48</span>&deg;.</p>
+       <p class="step"><b>(b)</b> That angle and the 48&deg; one sit together on a straight line, so they are supplementary: <span class="calc">180 &minus; 48 = 132</span>&deg;.</p>
+       <p class="step"><b>(c)</b> Going right round the point is a full turn: <span class="calc">360</span>&deg;. Check with the actual four: <span class="calc">48 + 132 + 48 + 132 = 360</span> &check;</p>
+       <div class="strategy"><b>Strategy:</b> two crossing lines only ever make <em>two different numbers</em>, and they add to 180. Find one, subtract from 180, and you have all four.</div>
+       <div class="mistake"><b>Common mistake:</b> thinking vertical angles add to 180. They are <em>equal</em>. It is the <em>neighbouring</em> pair that adds to 180.</div>`
+},
+{
+  n:3, set:"A", setTitle:"Angle Relationships", std:"NJSLS 7.G.5, 7.EE.4",
+  prompt:"Two angles are complementary. One measures (2x + 15)&deg; and the other measures (3x &minus; 10)&deg;.",
+  hint:"Complementary means the two expressions add to 90. Write that as an equation and solve for x first.",
+  parts:[
+    {key:"a", label:"What is the value of x?", type:"num", correct:17, show:"x = 17"},
+    {key:"b", label:"What is the measure of the smaller of the two angles, in degrees?", type:"num", correct:41, show:"41&deg;"},
+    {key:"c", label:"Once you have found x, how can you check your two angle measures are right without solving the whole problem again? Explain the check and show that it works.", type:"self",
+     placeholder:"Describe the check, then do it...",
+     show:`<p class="step">Substitute back and add. The two angles must total 90&deg;, so adding them is a check that uses the <em>original</em> condition rather than repeating the algebra.</p>
+           <p class="step">With x = 17: <span class="calc">2(17) + 15 = 49</span>&deg; and <span class="calc">3(17) &minus; 10 = 41</span>&deg;. Then <span class="calc">49 + 41 = 90</span> &check;</p>
+           <p class="step">This is a better check than re-solving, because if you made a slip while solving you would probably repeat it. Substitution tests the answer against what the question actually said.</p>`}
+  ],
+  exp:`<p class="step"><b>(a)</b> Complementary means the two add to 90, so <span class="calc">(2x + 15) + (3x &minus; 10) = 90</span>. Collect like terms: <span class="calc">5x + 5 = 90</span>. Subtract 5: <span class="calc">5x = 85</span>. Divide by 5: <span class="calc">x = 17</span>.</p>
+       <p class="step"><b>(b)</b> Put x = 17 back into both: <span class="calc">2(17) + 15 = 49</span>&deg; and <span class="calc">3(17) &minus; 10 = 41</span>&deg;. The smaller is <span class="calc">41</span>&deg;.</p>
+       <p class="step">Notice the two negatives behave differently: the &minus;10 is <em>part of the expression</em> and travels with it into the sum, which is why collecting gives +5 and not +25.</p>
+       <div class="strategy"><b>Strategy:</b> turn the geometry word into an equation before touching any algebra. "Complementary" <em>is</em> "= 90". Once it is written down, the rest is ordinary two-step solving.</div>
+       <div class="mistake"><b>Common mistake:</b> stopping at x = 17 and offering that as the angle. x is a number inside the expression, not a measurement &mdash; the question asked for degrees, so you must substitute back.</div>`
+},
+{
+  n:4, set:"B", setTitle:"Circles", std:"NJSLS 7.G.4",
+  prompt:"A circular lid has a radius of 5 cm. Use &pi; &asymp; 3.14.",
+  hint:"Circumference is the distance round the edge: C = 2&pi;r. Area is the space inside: A = &pi;r&sup2;.",
+  parts:[
+    {key:"a", label:"What is the circumference of the lid, in centimetres?", type:"num", correct:31.4, show:"31.4 cm"},
+    {key:"b", label:"What is the area of the lid, in square centimetres?", type:"num", correct:78.5, show:"78.5 cm&sup2;"}
+  ],
+  exp:`<p class="step"><b>(a)</b> <span class="calc">C = 2&pi;r = 2 &times; 3.14 &times; 5 = 31.4</span> cm.</p>
+       <p class="step"><b>(b)</b> <span class="calc">A = &pi;r&sup2; = 3.14 &times; 5&sup2; = 3.14 &times; 25 = 78.5</span> cm&sup2;.</p>
+       <p class="step">Square the radius <em>first</em>, then multiply by &pi;. The r&sup2; in the formula means only the r is squared, not the &pi; as well.</p>
+       <div class="strategy"><b>Strategy:</b> check the units to see which formula you want. A length answer (cm) is circumference; a space answer (cm&sup2;) is area. The unit in the question tells you which one is being asked for.</div>
+       <div class="mistake"><b>Common mistake:</b> computing (2 &times; 3.14 &times; 5)&sup2; or 3.14 &times; (2 &times; 5) for the area. Area needs the radius squared on its own &mdash; <span class="calc">3.14 &times; 25</span>, never <span class="calc">3.14 &times; 10</span>.</div>`
+},
+{
+  n:5, set:"B", setTitle:"Circles", std:"NJSLS 7.G.4",
+  prompt:"A circular tabletop has a <b>diameter</b> of 20 m. Use &pi; &asymp; 3.14.",
+  hint:"Both formulas use the radius, not the diameter. Halve the diameter before you start.",
+  parts:[
+    {key:"a", label:"What is the radius of the tabletop, in metres?", type:"num", correct:10, show:"10 m"},
+    {key:"b", label:"What is the circumference of the tabletop, in metres?", type:"num", correct:62.8, show:"62.8 m"},
+    {key:"c", label:"What is the area of the tabletop, in square metres?", type:"num", correct:314, show:"314 m&sup2;"}
+  ],
+  exp:`<p class="step"><b>(a)</b> The radius is half the diameter: <span class="calc">20 &divide; 2 = 10</span> m.</p>
+       <p class="step"><b>(b)</b> <span class="calc">C = 2&pi;r = 2 &times; 3.14 &times; 10 = 62.8</span> m. (You can also use C = &pi;d directly: <span class="calc">3.14 &times; 20 = 62.8</span> &check; &mdash; the same thing, since 2r <em>is</em> d.)</p>
+       <p class="step"><b>(c)</b> <span class="calc">A = &pi;r&sup2; = 3.14 &times; 100 = 314</span> m&sup2;.</p>
+       <div class="strategy"><b>Strategy:</b> write down r before anything else whenever a question gives you a diameter. One line at the top prevents the commonest circle error there is.</div>
+       <div class="mistake"><b>Common mistake:</b> putting the diameter into A = &pi;r&sup2;, giving <span class="calc">3.14 &times; 400 = 1256</span> &mdash; four times too big. Area grows with the <em>square</em>, so a doubling error becomes a quadrupling error.</div>`
+},
+{
+  n:6, set:"B", setTitle:"Circles", std:"NJSLS 7.G.4",
+  prompt:"A circular running track has a circumference of 94.2 m. Use &pi; &asymp; 3.14. This one runs the formula <b>backwards</b>.",
+  hint:"C = 2&pi;r. You know C, so undo the multiplication: divide by 2&pi;, which is 6.28.",
+  parts:[
+    {key:"a", label:"What is the radius of the track, in metres?", type:"num", correct:15, show:"15 m"},
+    {key:"b", label:"What is the diameter of the track, in metres?", type:"num", correct:30, show:"30 m"},
+    {key:"c", label:"Explain why dividing the circumference by 2&pi; gives you back the radius. What is being undone?", type:"self",
+     placeholder:"Explain what the formula does and what dividing undoes...",
+     show:`<p class="step">The formula C = 2&pi;r says the circumference is made <em>from</em> the radius by multiplying it by 2&pi;. Multiplication is the only thing that happened to r.</p>
+           <p class="step">So to get r back you undo that one multiplication, by dividing by the same amount: <span class="calc">r = C &divide; 2&pi; = 94.2 &divide; 6.28 = 15</span> m.</p>
+           <p class="step">It is the same move as solving 6.28r = 94.2 &mdash; an equation with one multiplication in it. The geometry doesn't change what the algebra is.</p>`}
+  ],
+  exp:`<p class="step"><b>(a)</b> <span class="calc">2&pi; = 2 &times; 3.14 = 6.28</span>, so <span class="calc">r = 94.2 &divide; 6.28 = 15</span> m.</p>
+       <p class="step"><b>(b)</b> The diameter is twice the radius: <span class="calc">2 &times; 15 = 30</span> m.</p>
+       <p class="step">Check forwards: <span class="calc">2 &times; 3.14 &times; 15 = 94.2</span> &check;. Running a backwards answer forwards again is the quickest way to be sure.</p>
+       <div class="strategy"><b>Strategy:</b> a formula read backwards is just a one-step equation. Ask what was done to the unknown, then do the inverse &mdash; exactly the method from the equations work.</div>
+       <div class="mistake"><b>Common mistake:</b> dividing by &pi; alone, giving 30, and calling it the radius. That is the <em>diameter</em>. Dividing by &pi; undoes C = &pi;d, not C = 2&pi;r.</div>`
+},
+{
+  n:7, set:"C", setTitle:"Scale Drawings &amp; Solids", std:"NJSLS 7.G.1",
+  prompt:"A map is drawn to a scale of <b>1 cm : 25 km</b>. That means every 1 cm measured on the map stands for 25 km on the ground.",
+  hint:"Map &rarr; real: multiply by 25. Real &rarr; map: divide by 25.",
+  parts:[
+    {key:"a", label:"Two towns are 6 cm apart on the map. How far apart are they in real life, in kilometres?", type:"num", correct:150, show:"150 km"},
+    {key:"b", label:"Two other towns are 200 km apart in real life. How far apart are they on the map, in centimetres?", type:"num", correct:8, show:"8 cm"},
+    {key:"c", label:"A lake measures 3.5 cm across on the map. How wide is the real lake, in kilometres?", type:"num", correct:87.5, show:"87.5 km"}
+  ],
+  exp:`<p class="step"><b>(a)</b> Each centimetre is 25 km, so <span class="calc">6 &times; 25 = 150</span> km.</p>
+       <p class="step"><b>(b)</b> This one goes the other way. How many 25s fit into 200? <span class="calc">200 &divide; 25 = 8</span> cm.</p>
+       <p class="step"><b>(c)</b> <span class="calc">3.5 &times; 25 = 87.5</span> km. (Half of 25 is 12.5, so three 25s plus a half: 75 + 12.5.)</p>
+       <div class="strategy"><b>Strategy:</b> a scale is just a unit rate in disguise &mdash; 25 km per cm. Before computing, decide which way you are going and sanity-check the size: the real distance must come out <em>bigger</em> than the map distance, never smaller.</div>
+       <div class="mistake"><b>Common mistake:</b> multiplying in part (b). The answer 5000 should look wrong immediately &mdash; a map you could not fit in a room.</div>`
+},
+{
+  n:8, set:"C", setTitle:"Scale Drawings &amp; Solids", std:"NJSLS 7.G.6",
+  prompt:"A chocolate box is shaped like a <b>triangular prism</b>. Each end is a right triangle with legs 3 in and 4 in, and the longest side (the hypotenuse) is 5 in. The box is 10 in long. This question asks only for the pieces &mdash; the next one puts them together.",
+  hint:"Area of a triangle = &frac12; &times; base &times; height. The perimeter is just the three sides added up.",
+  parts:[
+    {key:"a", label:"What is the area of one triangular end, in square inches?", type:"num", correct:6, show:"6 in&sup2;"},
+    {key:"b", label:"What is the perimeter of one triangular end, in inches?", type:"num", correct:12, show:"12 in"},
+    {key:"c", label:"The three flat rectangles that wrap around the box have a combined area equal to the triangle's perimeter multiplied by the 10 in length. What is that combined area, in square inches?", type:"num", correct:120, show:"120 in&sup2;"}
+  ],
+  exp:`<p class="step"><b>(a)</b> The two legs of a right triangle are its base and height, so <span class="calc">&frac12; &times; 3 &times; 4 = 6</span> in&sup2;.</p>
+       <p class="step"><b>(b)</b> Perimeter is the way round: <span class="calc">3 + 4 + 5 = 12</span> in.</p>
+       <p class="step"><b>(c)</b> <span class="calc">12 &times; 10 = 120</span> in&sup2;.</p>
+       <p class="step">Why that works: the three rectangles are 3&times;10, 4&times;10 and 5&times;10, giving <span class="calc">30 + 40 + 50 = 120</span>. Adding them is the same as <span class="calc">(3 + 4 + 5) &times; 10</span> &mdash; the distributive property, used backwards. Wrapping a strip once round the triangle is exactly the perimeter, and it is 10 in tall.</p>
+       <div class="strategy"><b>Strategy:</b> think of the label on a tin. One strip wraps the whole way round, and its length is the perimeter.</div>
+       <div class="mistake"><b>Common mistake:</b> using the hypotenuse as a height in part (a). The height must be <em>perpendicular</em> to the base, and in a right triangle that is the other leg.</div>`
+},
+{
+  n:9, set:"C", setTitle:"Scale Drawings &amp; Solids", std:"NJSLS 7.G.6",
+  prompt:"The same chocolate box: a triangular prism with right-triangle ends (legs 3 in and 4 in, hypotenuse 5 in), 10 in long. From the previous question, one triangular end has area 6 in&sup2; and the three wrapping rectangles come to 120 in&sup2; altogether. Now find the whole outside.",
+  hint:"A triangular prism has five faces in two groups: two triangular ends, and the three rectangles that wrap around.",
+  parts:[
+    {key:"a", label:"What is the combined area of the two triangular ends, in square inches?", type:"num", correct:12, show:"12 in&sup2;"},
+    {key:"b", label:"What is the total surface area of all five faces of the box, in square inches?", type:"num", correct:132, show:"132 in&sup2;"},
+    {key:"c", label:"Why is it easier to find this surface area in two groups &mdash; the ends and the wrap &mdash; instead of working out all five faces one at a time?", type:"self",
+     placeholder:"Explain why grouping the faces helps...",
+     show:`<p class="step">The five faces are not all alike, so handling them one by one means five separate calculations and five chances to miss one. Grouping sorts them by shape.</p>
+           <p class="step">The two triangles are identical, so one calculation doubled covers both. The three rectangles all share the same 10 in length, so the distributive property lets a single multiplication &mdash; perimeter &times; length &mdash; cover all three at once.</p>
+           <p class="step">So five faces become two easy steps: <span class="calc">2 &times; 6 = 12</span> and <span class="calc">12 &times; 10 = 120</span>, then add. Grouping by what the faces have in common is what makes the shape manageable.</p>`}
+  ],
+  exp:`<p class="step"><b>(a)</b> The two ends are identical triangles: <span class="calc">2 &times; 6 = 12</span> in&sup2;.</p>
+       <p class="step"><b>(b)</b> Add the two groups: <span class="calc">12 + 120 = 132</span> in&sup2;.</p>
+       <p class="step">Laid out as a net it is easy to see: two triangles off to the sides, and a single strip 12 in long and 10 in tall folded into three rectangles. <span class="calc">2(6) + (12 &times; 10) = 12 + 120 = 132</span>.</p>
+       <div class="strategy"><b>Strategy:</b> for any prism, surface area = <b>2 &times; (area of one end) + (perimeter of the end &times; the length)</b>. That one sentence works for a triangular prism, a box, a hexagonal prism &mdash; any of them. The ends tell you the shape; the length only stretches it.</div>
+       <div class="mistake"><b>Common mistake:</b> counting only one triangular end, giving 126. A closed solid has an end at <em>each</em> end. The other frequent slip is multiplying the two groups instead of adding them &mdash; they are separate pieces of surface, so they add.</div>`
+},
+{
+  n:10, set:"D", setTitle:"Challenge", std:"NJSLS 7.G.1, 7.G.4, 7.RP.3 &middot; multi-step",
+  prompt:"A garden plan is drawn to a scale of <b>1 cm : 2 m</b>. On the plan, a circular flower bed has a radius of 4 cm. The family wants to run metal edging all the way round the real bed. Edging is sold by the whole metre &mdash; you cannot buy part of a metre &mdash; at $12.50 per metre, and New Jersey sales tax of 6.625% is added at the register. Use &pi; &asymp; 3.14.",
+  hint:"Work in order: scale up the radius first, then the distance round, then round the metres UP, then the money, then the tax.",
+  parts:[
+    {key:"a", label:"What is the radius of the real flower bed, in metres?", type:"num", correct:8, show:"8 m"},
+    {key:"b", label:"What is the circumference of the real flower bed, in metres?", type:"num", correct:50.24, show:"50.24 m"},
+    {key:"c", label:"Edging is sold only in whole metres and must go all the way round. How many metres must they buy?", type:"num", correct:51, show:"51 m"},
+    {key:"d", label:"At $12.50 per metre, what is the cost of the edging before tax, in dollars?", type:"num", correct:637.50, show:"$637.50"},
+    {key:"e", label:"With 6.625% New Jersey sales tax added, what is the total at the register, in dollars to the nearest cent?", type:"num", correct:679.73, show:"$679.73"}
+  ],
+  exp:`<p class="step"><b>(a)</b> Every 1 cm on the plan is 2 m, so <span class="calc">4 &times; 2 = 8</span> m. Scale up <em>before</em> doing any circle work &mdash; it keeps the units honest.</p>
+       <p class="step"><b>(b)</b> <span class="calc">C = 2&pi;r = 2 &times; 3.14 &times; 8 = 50.24</span> m.</p>
+       <p class="step"><b>(c)</b> 50 m would leave a gap, so round <b>up</b>: <span class="calc">51</span> m. This is the opposite of the T-shirt problem, where an "at most" budget meant rounding down. Here you must <em>cover</em> a distance, so any leftover decimal means another whole metre.</p>
+       <p class="step"><b>(d)</b> <span class="calc">51 &times; 12.50 = 637.50</span> dollars. (Fifty at $12.50 is $625, plus one more.)</p>
+       <p class="step"><b>(e)</b> Tax is <span class="calc">637.50 &times; 0.06625 = 42.234&hellip;</span>, which is <span class="calc">$42.23</span> to the nearest cent, so the total is <span class="calc">637.50 + 42.23 = 679.73</span>. In one step: <span class="calc">637.50 &times; 1.06625 = 679.73</span>.</p>
+       <div class="strategy"><b>Strategy:</b> in a chain like this each answer feeds the next, so the order is the whole problem. Decide the rounding rule by asking what the number is <em>for</em>: covering something rounds up, affording something rounds down.</div>
+       <div class="mistake"><b>Common mistake:</b> rounding 50.24 down to 50 because the decimal looks small. Those 0.24 m are a real gap in the edging. The other trap is taxing before rounding the metres &mdash; tax goes on what is actually bought.</div>`
+}
+];
+
+/* ===== END DAILY DATA ===== */
+
+/* ===== PROGRAM CONFIG — stable across days, do not change per run ===== */
+const RESULTS_EMAIL = "patadiakd@gmail.com";   // where "Email my results" sends
+const RESULTS_TO_LABEL = "Dad";
+
+/* header */
+document.getElementById("hDate").textContent  = DATE_LABEL;
+document.getElementById("hTopic").textContent = `Topic Day ${TOPIC_DAY} — ${TOPIC_NAME}`;
+document.getElementById("hMeta").textContent  =
+  `${QUESTIONS.length} questions · ${STANDARDS} · No calculator except the money problems`;
+document.title = `Math Honors — ${DATE_LABEL}`;
+
+/* ===================================================================
+   STATE
+   =================================================================== */
+let submitted = false;
+const selfMarks = {};     // partId -> true/false
+const hintsUsed = {};     // qn -> true  (persisted: promotion rule 3 depends on this)
+const skipped   = {};     // qn -> true ("I don't know this one")
+let fieldIds = [];
+
+/* TIME ON TASK — working seconds, not wall-clock seconds.
+   An earlier version banked (now - sessionStart), which counted every minute the
+   tab merely sat open. A set opened on Tuesday and submitted on Thursday reported
+   "1165 min". So instead we tick one second at a time and only count a second if
+   she has interacted within the last couple of minutes. Reading a question still
+   counts; a page left open overnight does not. */
+let activeSeconds = 0;              // working seconds, restored sittings included
+let lastActivity  = Date.now();
+const IDLE_CUTOFF_MS = 120000;      // 2 min with no interaction = not working
+
+function markActivity(){ lastActivity = Date.now(); }
+function elapsedSeconds(){ return activeSeconds; }
+
+/* ===================================================================
+   ANSWER CHECKING
+   =================================================================== */
+const UNIT_WORDS = /\b(cups?|cup|miles?|mph|mpg|miles per gallon|per gallon|gallons?|inches|inch|in\b|hours?|hrs?|hr|minutes?|mins?|min|students?|boys?|girls?|people|persons?|dollars?|dollar|cents?|percent|each|rooms?|posters?|notebooks?|apiece|about|approx\.?|approximately|around)\b/g;
+
+function parseNum(raw){
+  if(raw === null || raw === undefined) return null;
+  let t = String(raw).toLowerCase().trim();
+  if(!t) return null;
+  t = t.replace(/[$,]/g,"").replace(/%/g,"").replace(UNIT_WORDS," ").replace(/\s+/g," ").trim();
+  let m = t.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)$/);            // mixed: 8 2/11
+  if(m) return parseInt(m[1],10) + parseInt(m[2],10)/parseInt(m[3],10);
+  m = t.match(/^(-?\d+)\s*\/\s*(\d+)$/);                         // fraction: 90/11
+  if(m) return parseInt(m[1],10)/parseInt(m[2],10);
+  m = t.match(/^-?\d*\.?\d+$/);                                  // plain
+  if(m) return parseFloat(t);
+  m = t.match(/-?\d*\.?\d+/);                                    // first number found
+  return m ? parseFloat(m[0]) : null;
+}
+
+/* Both sides of a `text` comparison go through this, so every rule here is
+   symmetric and safe to apply to the accept list as well as to what she typed. */
+function normText(raw){
+  return String(raw||"").toLowerCase()
+    .replace(/\s+/g,"")
+    .replace(/[*×·]/g,"")
+    .replace(/[$,]/g,"")
+    /* Unicode minus / en dash / em dash all mean the ASCII hyphen. She sees "−"
+       printed in the question and reasonably types or copies it back. */
+    .replace(/[−–—]/g,"-")
+    /* "a + -b" IS "a - b". Found 2026-11-09: she answered -2(x+5) as
+       "-2x + -10", which is correct, and the grader marked it wrong. Writing the
+       negative term explicitly rather than folding it into a subtraction is a
+       perfectly ordinary way for a learner to show the distribution step. */
+    .replace(/\+-/g,"-")
+    .replace(/\.$/,"")
+    .replace(/\bto\b/g,"to");
+}
+
+function isCorrect(part, raw){
+  if(raw === null || raw === undefined || String(raw).trim() === "") return false;
+  if(part.type === "num"){
+    const v = parseNum(raw);
+    if(v === null) return false;
+    const tol = part.tol !== undefined ? part.tol : 0.005;
+    return Math.abs(v - part.correct) <= tol;
+  }
+  if(part.type === "choice") return String(raw) === part.correct;
+  if(part.type === "text"){
+    const n = normText(raw);
+    if(part.accept && part.accept.some(a => normText(a) === n)) return true;
+    if(part.re) return new RegExp(part.re,"i").test(String(raw).toLowerCase());
+    return false;
+  }
+  return false;
+}
+
+/* ===================================================================
+   RENDER
+   =================================================================== */
+const qRoot = document.getElementById("questions");
+let lastSet = null;
+
+QUESTIONS.forEach(q => {
+  if(q.set !== lastSet){
+    lastSet = q.set;
+    const sh = document.createElement("div");
+    sh.className = "setheader";
+    sh.innerHTML = `<h2>Set ${q.set} — ${q.setTitle}</h2><div class="std">${q.std}</div>`;
+    qRoot.appendChild(sh);
+  }
+
+  const card = document.createElement("section");
+  card.className = "q";
+  card.id = "q" + q.n;
+
+  let html = `<div class="qhead"><div class="qnum">${q.n}.</div><div class="prompt">${q.prompt}</div></div>`;
+  if(q.table) html += q.table;
+  html += `<div class="parts">`;
+
+  q.parts.forEach((p, i) => {
+    const fid = `f-${q.n}-${i}`;
+    fieldIds.push({fid, q, p, i});
+    const lab = (p.key ? `<span class="pk">(${p.key})</span> ` : "") + p.label;
+    if(p.type === "choice"){
+      html += `<div class="part"><div class="plabel">${lab}</div><div class="radios">` +
+        p.options.map(o => `<label><input type="radio" name="${fid}" value="${o}"> ${o}</label>`).join("") +
+        `</div></div>`;
+    } else if(p.type === "self"){
+      html += `<div class="part" style="flex-direction:column;align-items:stretch">
+                 <div class="plabel" style="padding-top:0">${lab}</div>
+                 <textarea class="ans" id="${fid}" placeholder="${p.placeholder||"Write your reasoning…"}"></textarea>
+                 <div class="explain-note">Written answer — you'll compare it to the model answer and mark yourself.</div>
+               </div>`;
+    } else {
+      html += `<div class="part"><div class="plabel">${lab}</div>
+                 <input class="ans" id="${fid}" type="text" autocomplete="off" inputmode="text"></div>`;
+    }
+  });
+  html += `</div>`;
+
+  html += `<div class="skiprow">`;
+  if(q.hint) html += `<button class="hintbtn" type="button" data-hint="${q.n}">Need a hint?</button>`;
+  html += `<button class="skipbtn" type="button" data-skip="${q.n}">I haven't learned this one &mdash; skip it</button>`;
+  html += `</div>`;
+  if(q.hint) html += `<div class="hint" id="hint-${q.n}">${q.hint}</div>`;
+  html += `<div class="result" id="res-${q.n}"></div>`;
+
+  card.innerHTML = html;
+  qRoot.appendChild(card);
+});
+
+document.getElementById("totalCount").textContent = fieldIds.length;
+
+/* hints */
+qRoot.addEventListener("click", e => {
+  const b = e.target.closest("[data-hint]");
+  if(!b) return;
+  const n = b.getAttribute("data-hint");
+  const h = document.getElementById("hint-" + n);
+  h.classList.toggle("show");
+  b.textContent = h.classList.contains("show") ? "Hide hint" : "Need a hint?";
+  if(h.classList.contains("show")) hintsUsed[n] = true;
+});
+
+/* skipping — honest "I don't know", not a wrong answer */
+function applySkipUI(n){
+  const card = document.getElementById("q" + n);
+  if(!card) return;
+  const off = !!skipped[n];
+  card.classList.toggle("skipped", off);
+  card.querySelectorAll("input.ans, textarea.ans").forEach(el => el.disabled = off);
+  card.querySelectorAll('input[type="radio"]').forEach(el => el.disabled = off);
+  const b = card.querySelector("[data-skip]");
+  if(b) b.innerHTML = off ? "Actually, let me try this one" : "I haven't learned this one &mdash; skip it";
+}
+qRoot.addEventListener("click", e => {
+  const b = e.target.closest("[data-skip]");
+  if(!b || submitted) return;
+  const n = b.getAttribute("data-skip");
+  skipped[n] = !skipped[n];
+  applySkipUI(n);
+  updateProgress();
+  queueSave();
+});
+
+/* ===================================================================
+   PROGRESS
+   =================================================================== */
+function readField(f){
+  if(f.p.type === "choice"){
+    const sel = document.querySelector(`input[name="${f.fid}"]:checked`);
+    return sel ? sel.value : "";
+  }
+  const el = document.getElementById(f.fid);
+  return el ? el.value : "";
+}
+
+function updateProgress(){
+  if(submitted) return;
+  const filled = fieldIds.filter(f => skipped[f.q.n] || String(readField(f)).trim() !== "").length;
+  document.getElementById("answeredCount").textContent = filled;
+  document.getElementById("fill").style.width = (filled / fieldIds.length * 100) + "%";
+  const left = fieldIds.length - filled;
+  document.getElementById("progHint").textContent =
+    left === 0 ? "All done — ready to check" : `${left} left`;
+}
+qRoot.addEventListener("input", updateProgress);
+qRoot.addEventListener("change", updateProgress);
+updateProgress();
+
+/* timer — accrues working seconds only; see the note on IDLE_CUTOFF_MS above */
+const timerBadge = document.getElementById("timerBadge");
+["input","change","click","keydown"].forEach(ev =>
+  qRoot.addEventListener(ev, markActivity));
+document.addEventListener("keydown", markActivity);
+setInterval(() => {
+  if(submitted) return;
+  if(Date.now() - lastActivity < IDLE_CUTOFF_MS) activeSeconds++;
+  const s = activeSeconds;
+  timerBadge.textContent = `Time: ${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+}, 1000);
+
+/* ===================================================================
+   STORAGE
+   =================================================================== */
+const syncBadge = document.getElementById("syncBadge");
+const WIP_KEY  = "mathwip:" + DATE_KEY;
+const DONE_KEY = "mathlog:" + DATE_KEY;
+
+function setBadge(text, cls){
+  syncBadge.textContent = text;
+  syncBadge.className = "badge " + (cls || "");
+}
+
+/* Save work in progress, so she can close the tab and come back later. */
+let saveTimer = null;
+function saveProgress(){
+  if(submitted) return;
+  try{
+    localStorage.setItem(WIP_KEY, JSON.stringify({
+      date: DATE_KEY,
+      savedAt: new Date().toISOString(),
+      fields: fieldIds.map(readField),
+      skipped: Object.keys(skipped).filter(k => skipped[k]),
+      hints: Object.keys(hintsUsed).filter(k => hintsUsed[k]),
+      secs: elapsedSeconds()
+    }));
+    setBadge("Saved — you can close this and come back", "live");
+  }catch(e){
+    setBadge("Couldn't save on this computer", "local");
+  }
+}
+function queueSave(){
+  if(submitted) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveProgress, 600);
+}
+qRoot.addEventListener("input", queueSave);
+qRoot.addEventListener("change", queueSave);
+window.addEventListener("beforeunload", () => { clearTimeout(saveTimer); saveProgress(); });
+
+function restoreWip(rec){
+  if(!rec || !Array.isArray(rec.fields) || submitted) return 0;
+  let n = 0;
+  fieldIds.forEach((f, idx) => {
+    const v = rec.fields[idx];
+    if(v === undefined || v === null || v === "") return;
+    if(f.p.type === "choice"){
+      const el = document.querySelector(`input[name="${f.fid}"][value="${String(v).replace(/"/g,"")}"]`);
+      if(el){ el.checked = true; n++; }
+    } else {
+      const el = document.getElementById(f.fid);
+      if(el){ el.value = v; n++; }
+    }
+  });
+  if(Array.isArray(rec.skipped)){
+    rec.skipped.forEach(k => { skipped[k] = true; applySkipUI(k); n++; });
+  }
+  /* Hints and banked time survive the tab closing — they don't count as answers. */
+  if(Array.isArray(rec.hints)) rec.hints.forEach(k => { hintsUsed[k] = true; });
+  if(typeof rec.secs === "number" && isFinite(rec.secs) && rec.secs > 0) activeSeconds = rec.secs;
+  if(n) updateProgress();
+  return n;
+}
+
+(function initStorage(){
+  let done = null, wip = null;
+  try{ done = JSON.parse(localStorage.getItem(DONE_KEY) || "null"); }catch(e){}
+  try{ wip  = JSON.parse(localStorage.getItem(WIP_KEY)  || "null"); }catch(e){}
+
+  if(done && Array.isArray(done.fields)){
+    restorePrior(done);
+    return;
+  }
+  const n = wip ? restoreWip(wip) : 0;
+  if(n){
+    setBadge(n + (n === 1 ? " answer" : " answers") + " picked back up", "live");
+  } else {
+    setBadge("Your answers save as you type", "");
+  }
+})();
+
+function restorePrior(rec){
+  if(!rec || !rec.fields || submitted) return;
+  fieldIds.forEach((f, idx) => {
+    const v = rec.fields[idx];
+    if(v === undefined || v === null) return;
+    if(f.p.type === "choice"){
+      const el = document.querySelector(`input[name="${f.fid}"][value="${String(v).replace(/"/g,"")}"]`);
+      if(el) el.checked = true;
+    } else {
+      const el = document.getElementById(f.fid);
+      if(el) el.value = v;
+    }
+  });
+  if(rec.selfMarks) Object.assign(selfMarks, rec.selfMarks);
+  if(Array.isArray(rec.skipped)) rec.skipped.forEach(k => { skipped[k] = true; });
+  /* Carry the hint record and the original time into review mode, so results
+     emailed from a later sitting still report them instead of 0 and "no time". */
+  if(Array.isArray(rec.hintQs)) rec.hintQs.forEach(k => { hintsUsed[k] = true; });
+  if(typeof rec.seconds === "number" && isFinite(rec.seconds) && rec.seconds > 0) activeSeconds = rec.seconds;
+  updateProgress();
+  grade(true);
+  document.getElementById("barNote").textContent = "You already finished this one — this is your review.";
+}
+
+function persist(rec){
+  try{
+    localStorage.setItem(DONE_KEY, JSON.stringify(rec));
+    localStorage.removeItem(WIP_KEY);
+    setBadge("Finished and saved", "live");
+  }catch(e){
+    setBadge("Couldn't save on this computer", "local");
+  }
+}
+
+/* ===================================================================
+   GRADE & REVEAL
+   =================================================================== */
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function grade(isRestore){
+  submitted = true;
+  const fields = fieldIds.map(readField);
+  const perQ = [];
+
+  QUESTIONS.forEach(q => {
+    const mine = fieldIds.filter(f => f.q.n === q.n);
+    const res = document.getElementById("res-" + q.n);
+    let autoRight = 0, autoTotal = 0, selfTotal = 0;
+    const isSkip = !!skipped[q.n];
+    let rows = "";
+
+    mine.forEach(f => {
+      const raw = readField(f);
+      const p = f.p;
+      if(p.type === "self"){
+        selfTotal++;
+        rows += `<div><span class="lab">Your answer</span><span class="mine">${raw.trim() ? esc(raw) : "—"}</span></div>
+                 <div><span class="lab">Model answer</span><span class="theirs">${p.show}</span></div>`;
+      } else {
+        autoTotal++;
+        const ok = !isSkip && isCorrect(p, raw);
+        if(ok) autoRight++;
+        /* Labels are authored as HTML (they contain &minus;, &divide; and the
+           like) and the question display inserts them raw. This row used to
+           esc() them, so "&minus;" reached her as literal "&minus;2(x + 5)" in
+           her own results \u2014 which is what she screenshotted on 2026-11-09.
+           Decode to plain text first, THEN truncate, THEN escape: truncating
+           raw HTML could also slice an entity in half. */
+        const labTmp = document.createElement("div");
+        labTmp.innerHTML = p.label;
+        const labPlain = (labTmp.textContent || "").trim();
+        const rowLab = labPlain.length > 52 ? labPlain.slice(0, 49) + "\u2026" : labPlain;
+        rows += `<div><span class="lab">${esc(rowLab)}</span>
+                   <span class="mine ${ok?"right":"wrong"}">${raw.trim() ? esc(raw) : "(blank)"}</span>
+                   ${ok ? ` <span class="tick">&#10003;</span>`
+                        : ` <span class="cross">&#10007;</span> <span class="lab" style="min-width:0">correct answer:</span> <span class="theirs">${p.show}</span>`}</div>`;
+      }
+    });
+
+    let vclass = "ok", vtext = "Correct";
+    if(isSkip){ vclass = "skip"; vtext = "Skipped — here's how it works"; }
+    else if(autoTotal === 0){ vclass = "self"; vtext = "Check yourself"; }
+    else if(autoRight === 0){ vclass = "no"; vtext = "Not yet"; }
+    else if(autoRight < autoTotal){ vclass = "no"; vtext = `${autoRight} of ${autoTotal} parts right`; }
+
+    let selfHtml = "";
+    mine.forEach((f, i) => {
+      if(f.p.type !== "self") return;
+      const pid = `${q.n}-${f.i}`;
+      const cur = selfMarks[pid];
+      selfHtml += `<div class="selfmark" data-pid="${pid}">
+          <p>Did your reasoning match the model answer?</p>
+          <div class="btns">
+            <button class="smbtn yes" type="button" data-mark="1" aria-pressed="${cur===true}">Yes, I had it</button>
+            <button class="smbtn no" type="button" data-mark="0" aria-pressed="${cur===false}">Not quite</button>
+          </div></div>`;
+    });
+
+    res.innerHTML = `<div class="verdict ${vclass}">${vtext}</div>
+                     ${isSkip ? `<p class="skipnote">You said you hadn't learned this one, so it isn't counted against your score — but read it through, because it'll come back in a day or two.</p>` : ""}
+                     <div class="cmp">${rows}</div>
+                     <div class="exp"><h4>Explanation</h4>${q.exp}</div>
+                     ${selfHtml}`;
+    res.classList.add("show");
+
+    perQ.push({n:q.n, set:q.set, setTitle:q.setTitle, std:q.std, autoRight, autoTotal,
+               selfTotal, skipped:isSkip, hint: !!hintsUsed[q.n]});
+  });
+
+  /* lock inputs */
+  document.querySelectorAll("input.ans, textarea.ans, select.ans").forEach(el => el.disabled = true);
+  document.querySelectorAll('input[type="radio"]').forEach(el => el.disabled = true);
+  document.querySelectorAll(".hintbtn").forEach(el => el.style.display = "none");
+
+  const btn = document.getElementById("submitBtn");
+  btn.textContent = "Checked";
+  btn.disabled = true;
+  document.getElementById("barNote").textContent =
+    "Scroll through — every question now shows the worked explanation.";
+
+  /* On a review-mode reopen, report the time banked when she actually worked,
+     not nothing — activeSeconds was restored from the saved record. */
+  const elapsed = isRestore ? (activeSeconds > 0 ? activeSeconds : null) : activeSeconds;
+  window.__elapsed = elapsed;
+
+  const att = perQ.filter(p => !p.skipped);
+  const rTot = att.reduce((a,p) => a + p.autoTotal, 0);
+  const rRight = att.reduce((a,p) => a + p.autoRight, 0);
+  const nSkip = perQ.filter(p => p.skipped).length;
+  document.querySelector(".progrow").innerHTML =
+    `<span>Submitted — <strong>${rRight} of ${rTot}</strong> correct${nSkip ? `, ${nSkip} skipped` : ""}</span>
+     <span>Explanations unlocked</span>`;
+  const fillEl = document.getElementById("fill");
+  fillEl.style.width = "100%";
+  const rPct = rTot ? rRight/rTot : 0;
+  fillEl.style.background = rPct >= 0.85 ? "#1a7a4c" : rPct >= 0.65 ? "#3b4c9e" : "#b3261e";
+
+  renderScore(perQ);
+
+  const rec = {
+    date: DATE_KEY, topicDay: TOPIC_DAY, topic: TOPIC_NAME,
+    fieldsSkipped: Object.keys(skipped).filter(k => skipped[k]),
+    submittedAt: new Date().toISOString(),
+    seconds: elapsed,
+    fields, selfMarks, perQuestion: perQ,
+    autoScore: rRight,
+    autoTotal: rTot,
+    skipped: perQ.filter(p => p.skipped).map(p => p.n),
+    hintsUsed: Object.keys(hintsUsed).filter(k => hintsUsed[k]).length,
+    hintQs: perQ.filter(p => p.hint).map(p => p.n)
+  };
+  if(!isRestore) persist(rec);
+  window.__rec = rec;
+}
+
+function renderScore(perQ){
+  const att = perQ.filter(p => !p.skipped);
+  const skippedQs = perQ.filter(p => p.skipped);
+  const right = att.reduce((a,p) => a + p.autoRight, 0);
+  const total = att.reduce((a,p) => a + p.autoTotal, 0);
+  const pct = total ? Math.round(right/total*100) : 0;
+
+  document.getElementById("ringPct").textContent = pct + "%";
+  document.getElementById("ringRaw").textContent = right + "/" + total;
+  const circ = 2 * Math.PI * 41;
+  document.getElementById("ringArc").style.strokeDashoffset = circ * (1 - pct/100);
+  document.getElementById("ringArc").style.stroke =
+    pct >= 85 ? "#1a7a4c" : pct >= 65 ? "#3b4c9e" : "#b3261e";
+
+  let title, msg;
+  if(total === 0){ title = "Nothing marked today"; msg = "You skipped every question, so there's no score — but every explanation is open below. Read them, and these topics will come back in your next few sets."; }
+  else if(pct === 100){ title = "Every auto-graded part correct"; msg = "Clean sweep on the computed answers. Still read the explanations — the reasoning behind a right answer is the part that transfers to harder problems."; }
+  else if(pct >= 85){ title = "Strong work"; msg = "A couple of slips only. Read the explanations on the ones marked ✗ and note which step broke down — that's usually where the real lesson is."; }
+  else if(pct >= 65){ title = "Solid, with gaps to close"; msg = "The method is mostly there. Work carefully through the explanations below on the missed questions, then redo those problems on paper without looking."; }
+  else { title = "Worth a second pass"; msg = "Read every explanation below slowly — they show the setup step by step. Then try the missed questions again on paper. This topic repeats in the rotation, so you'll get another shot."; }
+  if(skippedQs.length && total > 0){
+    msg += ` You skipped ${skippedQs.length} ${skippedQs.length === 1 ? "question" : "questions"} — that's fine, and your score is out of the ${total} parts you did try. They'll come back in your next few sets.`;
+  }
+  document.getElementById("scoreTitle").textContent = title;
+  document.getElementById("scoreMsg").textContent = msg;
+
+  const bySet = {};
+  att.forEach(p => {
+    if(!bySet[p.set]) bySet[p.set] = {r:0,t:0};
+    bySet[p.set].r += p.autoRight; bySet[p.set].t += p.autoTotal;
+  });
+  document.getElementById("breakdown").innerHTML =
+    Object.keys(bySet).sort().map(k =>
+      `<div class="bd"><div class="t">Set ${k} · ${SET_NAMES[k]||""}</div>
+        <div class="v">${bySet[k].t ? bySet[k].r + " / " + bySet[k].t : "self-check"}</div></div>`
+    ).join("");
+
+  const missed = att.filter(p => p.autoTotal && p.autoRight < p.autoTotal).map(p => p.n);
+  const written = QUESTIONS.filter(q => q.parts.some(p => p.type === "self")).map(q => q.n);
+  const link = n => `<a href="#q${n}">Q${n}</a>`;
+  const bits = [];
+  if(missed.length) bits.push(`<b>Review these:</b> ` + missed.map(link).join(" · "));
+  if(skippedQs.length) bits.push(`<b>Skipped — read these too:</b> ` + skippedQs.map(p => link(p.n)).join(" · "));
+  if(!bits.length){
+    bits.push(`<b>Nothing flagged.</b>` + (written.length
+      ? ` Compare your written answers on ` + written.map(link).join(" · ") + ` against the model answers before you close this.`
+      : ` Read the explanations before you close this.`));
+  }
+  document.getElementById("reviewList").innerHTML = bits.join("<br>");
+
+  buildSendBack(perQ, right, total, missed, skippedQs);
+  window.__rebuildSend = () => buildSendBack(perQ, right, total, missed, skippedQs);
+
+  document.getElementById("scorecard").classList.add("show");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ---------- send results back by email (no account needed) ---------- */
+function buildSendBack(perQ, right, total, missed, skippedQs){
+  const el = window.__elapsed;
+  const timeStr = (el === null || el === undefined) ? null
+                : el < 60 ? `${el} sec` : `${Math.round(el/60)} min`;
+
+  const writtenBits = [];
+  QUESTIONS.forEach(q => {
+    q.parts.forEach((p, i) => {
+      if(p.type !== "self") return;
+      const mark = selfMarks[`${q.n}-${i}`];
+      writtenBits.push(`Q${q.n}${p.key || ""} — ` + (mark === true ? "got it" : mark === false ? "not quite" : "not marked"));
+    });
+  });
+
+  /* Independence: which questions needed a hint, and how many she carried
+     unaided. A score built on hints is a different thing from one without. */
+  const attempted  = perQ.filter(p => !p.skipped);
+  const hintQs     = attempted.filter(p => p.hint).map(p => p.n);
+  const autoQs     = attempted.filter(p => p.autoTotal > 0);
+  const cleanQs    = autoQs.filter(p => !p.hint && p.autoRight === p.autoTotal).length;
+
+  /* The final question is the multi-step challenge — tracked on its own
+     because it's the best transfer signal and vanishes inside a percentage. */
+  const lastQ = perQ.length ? perQ[perQ.length - 1] : null;
+  const challengeStr = !lastQ ? null
+    : lastQ.skipped ? `Challenge question (Q${lastQ.n}): skipped`
+    : lastQ.autoTotal ? `Challenge question (Q${lastQ.n}): ${lastQ.autoRight}/${lastQ.autoTotal}${lastQ.hint ? " (used the hint)" : " (no hint)"}`
+    : `Challenge question (Q${lastQ.n}): written answer`;
+
+  const lines = [
+    `Math — ${DATE_LABEL}`,
+    `Topic: ${TOPIC_NAME}`,
+    ``,
+    `Score: ${right} / ${total}` + ((skippedQs && skippedQs.length) ? ` (out of what she attempted)` : ``),
+    timeStr ? `Time: ${timeStr}` : null,
+    `Hints opened: ${hintQs.length}` + (hintQs.length ? ` — on ${hintQs.map(n => "Q"+n).join(", ")}` : ``),
+    autoQs.length ? `Unaided: ${cleanQs} of ${autoQs.length} graded questions fully right with no hint` : null,
+    challengeStr,
+    missed.length ? `Missed: ${missed.map(n => "Q"+n).join(", ")}` : `Missed: none`,
+    (skippedQs && skippedQs.length)
+      ? `Skipped (hadn't learned yet): ${skippedQs.map(p => "Q" + p.n + " — " + (p.setTitle || "") + (p.std ? " [" + p.std + "]" : "")).join("; ")}`
+      : `Skipped: none`,
+    writtenBits.length ? `Written answers: ${writtenBits.join("; ")}` : null,
+    ``,
+    `Per question: ` + perQ.map(p => `Q${p.n} ` + (p.skipped ? "skipped" : (p.autoTotal ? p.autoRight+"/"+p.autoTotal : "written")) + (p.hint && !p.skipped ? " (hint)" : "")).join(", "),
+    `Standards: ` + perQ.map(p => `Q${p.n} ${p.std || "—"}`).join(", "),
+    ``,
+    `(Sent from the worksheet page)`
+  ].filter(x => x !== null);
+
+  const text = lines.join("\n");
+  document.getElementById("resultsText").value = text;
+
+  const subject = `Math results — ${DATE_LABEL} — ${right}/${total}`;
+  const href = `mailto:${encodeURIComponent(RESULTS_EMAIL)}`
+             + `?subject=${encodeURIComponent(subject)}`
+             + `&body=${encodeURIComponent(text)}`;
+
+  const done = document.getElementById("sendDone");
+
+  document.getElementById("emailResultsBtn").onclick = () => {
+    window.location.href = href;
+    done.textContent = `Your email app should be opening — just press send. If nothing happened, use "Copy instead".`;
+    done.classList.add("show");
+  };
+
+  document.getElementById("copyResultsBtn").onclick = async () => {
+    const ta = document.getElementById("resultsText");
+    ta.classList.add("show");
+    let ok = false;
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        await navigator.clipboard.writeText(text); ok = true;
+      }
+    }catch(e){}
+    if(!ok){ try{ ta.select(); ok = document.execCommand("copy"); }catch(e){} }
+    done.textContent = ok
+      ? `Copied. Reply to the email that sent you this worksheet and paste it in.`
+      : `Select the text below, copy it, and paste it into a reply to the worksheet email.`;
+    done.classList.add("show");
+  };
+}
+
+/* self-marking */
+qRoot.addEventListener("click", e => {
+  const b = e.target.closest("[data-mark]");
+  if(!b) return;
+  const box = b.closest(".selfmark");
+  const pid = box.getAttribute("data-pid");
+  const val = b.getAttribute("data-mark") === "1";
+  selfMarks[pid] = val;
+  box.querySelectorAll(".smbtn").forEach(x => x.setAttribute("aria-pressed","false"));
+  b.setAttribute("aria-pressed","true");
+  if(window.__rec){ window.__rec.selfMarks = selfMarks; persist(window.__rec); }
+  if(window.__rebuildSend) window.__rebuildSend();
+});
+
+/* submit */
+document.getElementById("submitBtn").addEventListener("click", () => {
+  const blanks = fieldIds.filter(f => !skipped[f.q.n] && String(readField(f)).trim() === "").length;
+  const note = document.getElementById("barNote");
+  if(blanks > 0 && !note.dataset.warned){
+    note.dataset.warned = "1";
+    note.textContent = `${blanks} blank${blanks>1?"s":""} left. Fill them in, mark them "haven't learned this", or press again to check anyway.`;
+    note.style.color = "#8a5a00";
+    return;
+  }
+  note.style.color = "";
+  grade(false);
+});
+
+document.getElementById("printBtn").addEventListener("click", () => window.print());
+</script>
+</body>
+</html>
